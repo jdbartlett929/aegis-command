@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #02070c; font-family: Arial, Helvetica, sans-serif; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(34,211,238,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,211,238,.035) 1px, transparent 1px),
+    radial-gradient(circle at 50% 38%, rgba(8,145,178,.09), transparent 35rem);
+  background-size: 34px 34px, 34px 34px, auto;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.hud-panel { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+.aegis-mark { box-shadow: inset 0 0 18px rgba(103,232,249,.2), 0 0 18px rgba(34,211,238,.12); }
+.orb-ring { animation: rotate 18s linear infinite; box-shadow: inset 0 0 50px rgba(34,211,238,.04), 0 0 40px rgba(34,211,238,.04); }
+.orb-ring::before, .orb-ring::after { content: ""; position: absolute; border-radius: 999px; background: #67e8f9; box-shadow: 0 0 18px #22d3ee; }
+.orb-ring::before { width: 8px; height: 8px; top: 7%; left: 25%; }
+.orb-ring::after { width: 5px; height: 5px; bottom: 12%; right: 20%; }
+.orb-ring.reverse { animation-direction: reverse; animation-duration: 12s; }
+.orb-ring.listening { animation-duration: 2.5s; border-color: rgba(103,232,249,.7); }
+.core-orb { transition: transform .25s ease; animation: breathe 3s ease-in-out infinite; }
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes breathe { 50% { box-shadow: 0 0 80px rgba(103,232,249,.32); } }
+@media (prefers-reduced-motion: reduce) { .orb-ring, .core-orb { animation: none; } }

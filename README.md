@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aegis Command
 
-## Getting Started
+Aegis Command is an original cinematic voice assistant and browser-automation portfolio project. It combines a futuristic command-center interface with deterministic local tools, speech recognition, spoken responses, timers, task execution, briefings, notes, calculations, and decision analysis.
 
-First, run the development server:
+It is inspired by the general idea of science-fiction command systems, but it does not use Iron Man, Tony Stark, JARVIS, Marvel branding, character likenesses, or proprietary voices.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- Browser speech recognition for voice commands
+- Speech synthesis for spoken responses
+- Typed-command fallback
+- Extensible, typed command-routing engine
+- Task queue with simulated execution states
+- Timers with completion announcements
+- Local notes and operational briefings
+- Basic calculations and decision-analysis artifacts
+- Event stream and system telemetry
+- Responsive cinematic HUD interface
+- Reduced-motion accessibility support
+- No API key, account, or paid service
+
+## Supported commands
+
+```text
+System status
+Create task prepare interview notes
+Remember ask about the engineering culture
+Set a timer for 30 seconds
+Calculate 48 * 12
+Generate my daily briefing
+Analyze whether I should ship a beta
+What can you do?
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Technology
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Web Speech API
+- SpeechSynthesis API
+- Browser-local state
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local setup
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open `http://localhost:3000`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Verification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run lint
+npm run build
+```
 
-## Deploy on Vercel
+## Browser compatibility
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Typed commands work in modern browsers. Speech recognition support varies by browser and may require microphone permission. The application detects support and always preserves typed-command access.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Honest scope
+
+Aegis is not a foundation model and does not claim human-level or movie-level intelligence. Its “critical thinking” feature is a transparent deterministic decision framework. Automations are deliberately confined to browser-safe demo actions.
+
+## Future extensions
+
+- Server-side model provider adapter
+- Calendar and task-manager integrations
+- Secure user-defined automation recipes
+- Persistent encrypted storage
+- Streaming tool traces
+- Desktop companion application
