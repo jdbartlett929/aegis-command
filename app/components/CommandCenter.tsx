@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { processCommand } from "../lib/command-engine";
+import { commandCatalogStats } from "../lib/command-catalog";
 
 type SpeechRecognitionEventLike = { results: ArrayLike<{ 0: { transcript: string } }> };
 type SpeechRecognitionLike = {
@@ -153,7 +154,7 @@ export function CommandCenter() {
           <HudPanel label="AUTOMATION QUEUE">
             <div className="space-y-3">{tasks.map((task) => <div key={task.id} className="border-l-2 border-cyan-300/30 bg-cyan-300/[.035] p-3"><div className="flex items-start justify-between gap-3"><p className="text-sm leading-5 text-cyan-50/85">{task.title}</p><span className={`text-[10px] font-bold ${task.status === "Complete" ? "text-emerald-300" : task.status === "Running" ? "text-amber-300" : "text-cyan-300/60"}`}>{task.status.toUpperCase()}</span></div>{task.status === "Queued" && <button onClick={() => runTask(task.id)} className="mt-3 text-[10px] font-bold tracking-wider text-cyan-300 hover:text-white">EXECUTE →</button>}</div>)}</div>
           </HudPanel>
-          <HudPanel label="QUICK COMMANDS"><div className="flex flex-wrap gap-2">{prompts.map((prompt) => <button key={prompt} onClick={() => runCommand(prompt)} className="border border-cyan-300/15 bg-cyan-300/[.04] px-3 py-2 text-left text-xs text-cyan-100/70 hover:border-cyan-300/40 hover:text-white">{prompt}</button>)}</div></HudPanel>
+          <HudPanel label="QUICK COMMANDS"><div className="flex flex-wrap gap-2">{prompts.map((prompt) => <button key={prompt} onClick={() => runCommand(prompt)} className="border border-cyan-300/15 bg-cyan-300/[.04] px-3 py-2 text-left text-xs text-cyan-100/70 hover:border-cyan-300/40 hover:text-white">{prompt}</button>)}</div><div className="mt-4 border-t border-cyan-300/10 pt-4"><p className="text-[10px] font-bold tracking-[.2em] text-cyan-300/50">COMMAND LIBRARY</p><p className="mt-2 text-2xl font-light text-cyan-100">{commandCatalogStats.total.toLocaleString()}+</p><p className="mt-1 text-xs text-cyan-50/40">{commandCatalogStats.categories} knowledge categories plus parameterized automations</p></div></HudPanel>
         </aside>
 
         <section className="flex min-h-[720px] flex-col items-center">
@@ -178,7 +179,7 @@ export function CommandCenter() {
         </section>
 
         <aside className="space-y-4">
-          <HudPanel label="SYSTEM TELEMETRY"><Metric label="COMMAND ROUTER" value="100%" /><Metric label="VOICE INTERFACE" value={voiceSupported ? "READY" : "N/A"} /><Metric label="LOCAL STORAGE" value="SECURE" /><Metric label="AUTOMATIONS" value={`${tasks.filter((task) => task.status === "Complete").length}/${tasks.length}`} /></HudPanel>
+          <HudPanel label="SYSTEM TELEMETRY"><Metric label="COMMAND ROUTER" value="100%" /><Metric label="COMMAND PHRASES" value={commandCatalogStats.total.toLocaleString()} /><Metric label="VOICE INTERFACE" value={voiceSupported ? "READY" : "N/A"} /><Metric label="LOCAL STORAGE" value="SECURE" /><Metric label="AUTOMATIONS" value={`${tasks.filter((task) => task.status === "Complete").length}/${tasks.length}`} /></HudPanel>
           <HudPanel label="EVENT STREAM"><div className="space-y-3">{logs.map((log) => <div key={log.id} className="grid grid-cols-[48px_1fr] gap-2 text-xs"><span className="font-mono text-cyan-300/40">{log.time}</span><span className="leading-5 text-cyan-50/65">{log.message}</span></div>)}</div></HudPanel>
           <HudPanel label="MEMORY NOTES">{notes.length ? <div className="space-y-2">{notes.map((note) => <p key={note} className="border-l border-violet-300/40 pl-3 text-xs leading-5 text-cyan-50/65">{note}</p>)}</div> : <p className="text-xs leading-5 text-cyan-50/40">Say “remember” followed by a note to store it for this session.</p>}</HudPanel>
         </aside>

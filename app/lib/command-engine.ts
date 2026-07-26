@@ -19,6 +19,13 @@ function calculate(command: string) {
 export function processCommand(rawCommand: string): CommandResult {
   const command = rawCommand.trim();
   const lower = command.toLowerCase();
+  const catalogCommand = findCatalogCommand(command);
+
+  if (catalogCommand) {
+    return {
+      response: catalogCommand.response,
+    };
+  }
 
   if (/^(system )?status|diagnostic/.test(lower)) {
     return { response: "All browser-local systems are operational. Voice, command routing, scheduling, storage, and speech output are ready." };
@@ -52,3 +59,4 @@ export function processCommand(rawCommand: string): CommandResult {
   }
   return { response: "Command not matched. Try “system status,” “create task update my README,” “set a timer for 30 seconds,” “calculate 48 * 12,” or “analyze whether I should launch this feature.”" };
 }
+import { findCatalogCommand } from "./command-catalog";

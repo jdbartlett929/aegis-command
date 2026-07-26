@@ -10,6 +10,7 @@ It is inspired by the general idea of science-fiction command systems, but it do
 - Speech synthesis for spoken responses
 - Typed-command fallback
 - Extensible, typed command-routing engine
+- 1,600 natural-language command variations across 10 knowledge categories
 - Task queue with simulated execution states
 - Timers with completion announcements
 - Local notes and operational briefings
@@ -30,7 +31,30 @@ Calculate 48 * 12
 Generate my daily briefing
 Analyze whether I should ship a beta
 What can you do?
+Give me a cybersecurity tip
+Show me an AWS cost tip for today
+Tell me a technical interview tip please
+Provide a portfolio project tip right now
 ```
+
+## Command library
+
+The phrase catalog is generated from eight request styles, five subjects per category, four timing/politeness variations, and ten knowledge categories:
+
+- Productivity
+- Interview preparation
+- Software development
+- Cybersecurity
+- AWS and cloud architecture
+- Portfolio projects
+- Career development
+- Focus and studying
+- Leadership
+- Communication
+
+This produces 1,600 distinct, testable natural-language phrases. Parameterized commands for tasks, notes, timers, calculations, briefings, diagnostics, and decision analysis are handled separately and accept open-ended values.
+
+This is intent routing, not model training. The distinction is deliberate and documented honestly.
 
 ## Technology
 
